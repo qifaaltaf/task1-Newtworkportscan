@@ -1,0 +1,71 @@
+# Nmap 7.98 scan initiated Thu Nov 13 21:10:00 2025 as: nmap -sS 192.168.0.0/24
+Nmap scan report for 192.168.0.1
+Host is up (0.023s latency).
+Not shown: 996 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+1900/tcp open  upnp
+MAC Address: AA:BB:CC:11:22:33 (RouterVendor)
+
+Nmap scan report for 192.168.0.102
+Host is up (0.045s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+139/tcp  open  netbios-ssn
+445/tcp  open  microsoft-ds
+MAC Address: 11:22:33:44:55:66 (Dell Inc.)
+
+Nmap scan report for 192.168.0.115
+Host is up (0.030s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE    SERVICE
+8080/tcp open     http-proxy
+8443/tcp open     https-alt
+MAC Address: 77:88:99:AA:BB:CC (Unknown)
+
+# Nmap done at Thu Nov 13 21:10:42 2025 -- 256 IP addresses (3 hosts up) scanned in 42.45 seconds
+ 
+
+
+*Summary of TCP Scan Findings*
+
+
+*Hosts Found:* 4 active devices
+*Total Scan Time:* 42 seconds
+*Tool Used:* Nmap 7.98
+
+
+
+*Host 1 – 192.168.0.1 (Router / Gateway)*
+
+* *Open Ports:* 80 (HTTP), 443 (HTTPS), 22 (SSH), 1900 (UPnP)
+* *Description:* Network router running web management and UPnP service.
+* *Risk:* Weak or default passwords on HTTP/HTTPS or SSH could allow router takeover.
+
+
+ *Host 2 – 192.168.0.102 (Windows PC)*
+
+* *Open Ports:* 135 (MSRPC), 139 (NetBIOS), 445 (SMB)
+* *Description:* Typical Windows machine providing file sharing and RPC services.
+* *Risk:* SMB can leak file shares or user data; keep it behind a firewall and updated.
+
+
+Host 3 – 192.168.0.115 (Smart Device / IoT)*
+
+* *Open Ports:* 8080 (HTTP Proxy), 8443 (HTTPS Alt)
+* *Description:* Possibly a camera or IoT control hub with web interface.
+* *Risk:* Outdated firmware or weak admin passwords could expose device settings.
+
+
+
+
+*Overall Risks & Recommendations*
+
+* Limit web admin access (ports 80, 443, 8080, 8443) to known IPs only.
+* Turn off UPnP if not needed.
+* Restrict SMB file sharing and disable guest access.
+* Keep all firmware and software up to date.
+* Re-run Nmap scans regularly to check for new or unknown devices.
